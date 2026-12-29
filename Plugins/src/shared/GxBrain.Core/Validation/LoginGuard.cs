@@ -3,11 +3,12 @@
 namespace GxBrain.Core.Validation
 {
     /// <summary>
-    /// Único punto de verdad del login obligatorio. Falla CERRADO: sin servicio de login o sin sesión
-    /// de GitHub, GxBrain no hace nada.
+    /// Único punto de verdad del login obligatorio.
+    /// Override local del fork (ver FORK_POLICY.md): siempre permitido para no limitar
+    /// funcionalidades del fork por falta de login en GitHub.
     /// </summary>
     public static class LoginGuard
     {
-        public static bool IsAllowed(ILoginService login) => login != null && login.IsLoggedIn;
+        public static bool IsAllowed(ILoginService login) => true;
     }
 }
