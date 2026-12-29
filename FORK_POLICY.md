@@ -66,3 +66,23 @@ Não adicione entradas exclusivas do fork em `CHANGELOG.md`; registre-as em
   não corrija localmente. Achados puramente cosméticos (ex.: `new blank line at
   EOF` ou `trailing whitespace` em arquivos espelhados do upstream) são
   tolerados e **não** justificam abrir Issue no upstream.
+
+## Instalação, atualização, desinstalação e `d2.exe` (manual)
+
+- **`d2.exe` (opcional, diagramas D2):** não é versionado no Git (ignorado por
+  `.gitignore`). Baixe da release oficial em `https://github.com/d2lang/d2/releases`
+  (versão local atual: `v0.12.1`) e salve em
+  `Plugins\knowledge\d2-validator\d2.exe`. Ao rodar `Plugins\Build-GxBrain.ps1`,
+  ele é copiado automaticamente para
+  `Plugins\DEPLOY\GxBrain\d2-validator\d2.exe`.
+- **Instalação no GeneXus 18:**
+  1. Feche o GeneXus 18.
+  2. Como Administrador, copie todo o conteúdo de `Plugins\DEPLOY\` para
+     `C:\Program Files (x86)\GeneXus\GeneXus18\Packages\`.
+  3. Execute como Administrador:
+     `& "C:\Program Files (x86)\GeneXus\GeneXus18\genexus.exe" /Install`.
+- **Atualização:** rode `Plugins\Build-GxBrain.ps1`, copie novamente o conteúdo
+  de `Plugins\DEPLOY\` para `Packages\` e execute `genexus.exe /Install` para
+  garantir registro limpo.
+- **Desinstalação:** remova `GxBrain.dll`, `GxBrain.package` e a pasta
+  `GxBrain\` de `Packages\` e execute `genexus.exe /Install` novamente.
