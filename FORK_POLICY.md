@@ -63,4 +63,6 @@ Não adicione entradas exclusivas do fork em `CHANGELOG.md`; registre-as em
 - `pushReadiness=readyLocal` confirma apenas os controles mecânicos locais —
   não autoriza `push` nem substitui revisão semântica ou testes reais com GeneXus.
 - Avisos de *whitespace* em código vindo do upstream são informativos: reporte,
-  não corrija localmente.
+  não corrija localmente. Achados puramente cosméticos (ex.: `new blank line at
+  EOF` ou `trailing whitespace` em arquivos espelhados do upstream) são
+  tolerados e **não** justificam abrir Issue no upstream.
