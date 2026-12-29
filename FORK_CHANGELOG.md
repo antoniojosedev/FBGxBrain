@@ -5,6 +5,7 @@ Este arquivo registra ferramentas, políticas e overrides exclusivos do fork. O 
 ## 2026-12-29
 
 - Adicionada [`FORK_POLICY.md`](FORK_POLICY.md) formalizando a política local do fork (arquivos exclusivos, regra "reportar no upstream, não corrigir localmente", overrides deliberados em `LOCAL POLICY` e regras de publicação), com ponteiro curto em `AGENTS.md`.
+- Versionado e enriquecido `Plugins/Invoke-PrePushMechanicalChecks.ps1` (schema `fbgxbrain-pre-push/2`) com ideias de `FBgx18MCP`: classificação de `git diff --check` em *advisories* (whitespace) vs *blocking* com `LC_ALL=C` e `core.whitespace` fixado, atribuição de origem contra `upstream/main` (`originAttribution` e `forkOnlyChangedPaths`), e logs redigidos em `%TEMP%\gxbrain-pre-push-<guid>` com retenção automática.
 - Override local em `Plugins/src/shared/GxBrain.Core/Validation/LoginGuard.cs`: `IsAllowed` retorna `true` para manter 100% dos recursos do plugin acessíveis sem login obrigatório no GitHub. Testes do upstream que validam falha fechada sem sessão (`LoginClosedTests` e parte de `LoginToolsAndGateTests`) passam a divergir por decisão explícita do fork.
 - Override local em `Plugins/src/nexus/GxBrain.Nexus.Tools/Login/UsadoPorConfig.cs`: `ServiceUrl` definida como `""` para desativar o registro no worker público "Usado por" do upstream.
 
